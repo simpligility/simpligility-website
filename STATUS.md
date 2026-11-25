@@ -9,7 +9,7 @@ more than one of them, or the site as a whole. It is a living to-do list, not a
 historical log: when a task is finished, **remove it** rather than marking it
 done, and bump the "Last updated" date when you edit it.
 
-Last updated: 2026-10-09 (added the header image task, trimmed the width task to its open points)
+Last updated: 2026-11-24 (added the skills depot task)
 
 ---
 
@@ -110,3 +110,30 @@ HTML block and the repo fragments untouched.
   Code editor and make it root-relative, starting with `/wp-content/uploads/`.
 - After each page, fetch it and confirm the fragment Group is unchanged and no
   `<br />` appears inside the `<style>` or `<script>`.
+
+## 6. Try loading the site skills through the skills depot
+
+The six `simpligility-*` skills in [`skills/`](skills/) are symlinked into
+`.claude/skills` and `.agents/skills` by `skills/link-skills.sh`, so their
+descriptions are in the context of every request made in this repo. The
+`skills-depot` skill in the
+[getting-stuff-done repository](https://github.com/simpligility/getting-stuff-done)
+loads skills on demand from folders on disk instead. Try this repo as its
+second use case, on a branch, and keep the symlinks until it has proven itself.
+
+* Extend `skills-depot` with one more source for depot folders: folders named
+  in the project instructions of the repo being worked in. They apply only in
+  that repo, and nothing is written to `~/.config/skills-depot/folders`.
+  Exempt these folders from the confirmation before loading.
+* Add an `AGENTS.md` here that declares `skills/` as a depot folder and lists
+  the six skill names with a few words each, so a request such as "add this
+  talk to the event log" still finds the right skill without its description
+  in the context.
+* Add a `CLAUDE.md` that only refers to the `AGENTS.md` file, so Claude Code
+  reads the same instructions.
+* Compare against the current setup: do the skills still get picked up when
+  they are not named, and does the skill chain from a log skill to
+  `simpligility-site` still resolve?
+* If it holds up, remove the symlinks and `skills/link-skills.sh`, and update
+  the *Agent skills* section of the [README](README.md). If not, drop the
+  branch and remove this task.
